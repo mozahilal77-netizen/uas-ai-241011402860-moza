@@ -1,0 +1,229 @@
+{
+  "facts": {
+    "F01": "Kata sandi yang sama dipakai di beberapa akun",
+    "F02": "Kata sandi lebih pendek dari 15 karakter",
+    "F03": "Kata sandi memuat nama, tanggal lahir, atau kata umum",
+    "F04": "Kata sandi pernah dibagikan kepada orang lain",
+    "F05": "Verifikasi dua langkah (2FA/MFA) tidak aktif",
+    "F06": "Email/nomor pemulihan tidak diatur atau sudah tidak aktif",
+    "F07": "Pernah memasukkan data login di tautan mencurigakan",
+    "F08": "Pernah memberikan kode OTP kepada orang lain",
+    "F09": "Ada notifikasi login dari perangkat/lokasi tak dikenal",
+    "F10": "Kata sandi tercantum dalam pemberitahuan kebocoran data",
+    "F11": "Pernah login di perangkat umum tanpa logout",
+    "F12": "Sistem operasi atau aplikasi jarang diperbarui",
+    "F13": "Memasang aplikasi dari sumber tidak resmi",
+    "F14": "Perangkat tidak memakai kunci layar"
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "if": [
+        "F01"
+      ],
+      "then": "kredensial_rentan"
+    },
+    {
+      "id": "R02",
+      "if": [
+        "F02",
+        "F03"
+      ],
+      "then": "sandi_mudah_ditebak"
+    },
+    {
+      "id": "R03",
+      "if": [
+        "sandi_mudah_ditebak"
+      ],
+      "then": "kredensial_rentan"
+    },
+    {
+      "id": "R04",
+      "if": [
+        "F04"
+      ],
+      "then": "kredensial_terekspos"
+    },
+    {
+      "id": "R05",
+      "if": [
+        "F07"
+      ],
+      "then": "kredensial_terekspos"
+    },
+    {
+      "id": "R06",
+      "if": [
+        "F10"
+      ],
+      "then": "kredensial_terekspos"
+    },
+    {
+      "id": "R07",
+      "if": [
+        "F05"
+      ],
+      "then": "login_lemah"
+    },
+    {
+      "id": "R08",
+      "if": [
+        "F11"
+      ],
+      "then": "sesi_terbuka"
+    },
+    {
+      "id": "R09",
+      "if": [
+        "F12",
+        "F13"
+      ],
+      "then": "perangkat_rentan"
+    },
+    {
+      "id": "R10",
+      "if": [
+        "F14"
+      ],
+      "then": "akses_fisik_rentan"
+    },
+    {
+      "id": "R11",
+      "if": [
+        "F02"
+      ],
+      "then": "perlu_perbaikan"
+    },
+    {
+      "id": "R12",
+      "if": [
+        "F06"
+      ],
+      "then": "pemulihan_lemah"
+    },
+    {
+      "id": "R13",
+      "if": [
+        "kredensial_rentan",
+        "login_lemah"
+      ],
+      "then": "risiko_tinggi"
+    },
+    {
+      "id": "R14",
+      "if": [
+        "kredensial_terekspos",
+        "login_lemah"
+      ],
+      "then": "risiko_tinggi"
+    },
+    {
+      "id": "R15",
+      "if": [
+        "F08"
+      ],
+      "then": "risiko_tinggi"
+    },
+    {
+      "id": "R16",
+      "if": [
+        "F09"
+      ],
+      "then": "risiko_tinggi"
+    },
+    {
+      "id": "R17",
+      "if": [
+        "sesi_terbuka"
+      ],
+      "then": "risiko_sedang"
+    },
+    {
+      "id": "R18",
+      "if": [
+        "perangkat_rentan"
+      ],
+      "then": "risiko_sedang"
+    },
+    {
+      "id": "R19",
+      "if": [
+        "kredensial_rentan"
+      ],
+      "then": "risiko_sedang"
+    },
+    {
+      "id": "R20",
+      "if": [
+        "kredensial_terekspos"
+      ],
+      "then": "risiko_sedang"
+    },
+    {
+      "id": "R21",
+      "if": [
+        "login_lemah"
+      ],
+      "then": "risiko_sedang"
+    },
+    {
+      "id": "R22",
+      "if": [
+        "akses_fisik_rentan"
+      ],
+      "then": "risiko_sedang"
+    },
+    {
+      "id": "R23",
+      "if": [
+        "pemulihan_lemah"
+      ],
+      "then": "risiko_sedang"
+    },
+    {
+      "id": "R24",
+      "if": [
+        "F13"
+      ],
+      "then": "perlu_perbaikan"
+    },
+    {
+      "id": "R25",
+      "if": [
+        "F12"
+      ],
+      "then": "perlu_perbaikan"
+    },
+    {
+      "id": "R26",
+      "if": [
+        "F03"
+      ],
+      "then": "perlu_perbaikan"
+    },
+    {
+      "id": "R27",
+      "if": [
+        "perlu_perbaikan"
+      ],
+      "then": "risiko_sedang"
+    }
+  ],
+  "levels": [
+    [
+      "risiko_tinggi",
+      "TINGGI",
+      "Segera ganti kata sandi dengan yang unik, aktifkan 2FA, keluarkan semua sesi, dan periksa data pemulihan."
+    ],
+    [
+      "risiko_sedang",
+      "SEDANG",
+      "Perbaiki kebiasaan pada fakta terpenuhi di atas dalam waktu dekat."
+    ]
+  ],
+  "default": [
+    "RENDAH",
+    "Tidak ada aturan risiko yang aktif. Pertahankan kebiasaan baik dan periksa berkala."
+  ]
+}

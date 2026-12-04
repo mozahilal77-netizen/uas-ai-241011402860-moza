@@ -1,0 +1,27 @@
+{
+ "threats": {
+  "K1": {"name": "Credential stuffing (sandi bocor atau dipakai ulang)", "advice": "Pakai sandi unik tiap akun dengan password manager, ganti sandi yang bocor."},
+  "K2": {"name": "Phishing dan rekayasa sosial", "advice": "Jangan pernah membagikan OTP, periksa alamat tautan, ganti sandi lewat situs resmi."},
+  "K3": {"name": "Sandi mudah ditebak (brute force)", "advice": "Gunakan frasa sandi minimal 15 karakter tanpa data pribadi dan aktifkan 2FA."},
+  "K4": {"name": "Pengambilalihan sesi atau akses tak sah", "advice": "Keluarkan semua sesi, ganti sandi, periksa riwayat login."},
+  "K5": {"name": "Perangkat terinfeksi malware", "advice": "Perbarui sistem, hapus aplikasi tidak resmi, jalankan pemindaian keamanan."},
+  "K6": {"name": "Gagal memulihkan akun", "advice": "Perbarui email dan nomor pemulihan, simpan kode cadangan."}
+ },
+ "rules": [
+  {"id": "C01", "if": ["F01"], "then": "K1", "cf": 0.6},
+  {"id": "C02", "if": ["F10"], "then": "K1", "cf": 0.8},
+  {"id": "C03", "if": ["F01", "F05"], "then": "K1", "cf": 0.7},
+  {"id": "C04", "if": ["F07"], "then": "K2", "cf": 0.8},
+  {"id": "C05", "if": ["F08"], "then": "K2", "cf": 0.9},
+  {"id": "C06", "if": ["F02"], "then": "K3", "cf": 0.4},
+  {"id": "C07", "if": ["F03"], "then": "K3", "cf": 0.6},
+  {"id": "C08", "if": ["F02", "F05"], "then": "K3", "cf": 0.5},
+  {"id": "C09", "if": ["F09"], "then": "K4", "cf": 0.8},
+  {"id": "C10", "if": ["F11"], "then": "K4", "cf": 0.6},
+  {"id": "C11", "if": ["F04"], "then": "K4", "cf": 0.5},
+  {"id": "C12", "if": ["F13"], "then": "K5", "cf": 0.7},
+  {"id": "C13", "if": ["F12"], "then": "K5", "cf": 0.4},
+  {"id": "C14", "if": ["F06"], "then": "K6", "cf": 0.8},
+  {"id": "C15", "if": ["F14", "F11"], "then": "K4", "cf": 0.4}
+ ]
+}

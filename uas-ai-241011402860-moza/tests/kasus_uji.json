@@ -1,0 +1,75 @@
+[
+  {
+    "id": "TC01",
+    "input": [],
+    "expected": "RENDAH"
+  },
+  {
+    "id": "TC02",
+    "input": [
+      "F01"
+    ],
+    "expected": "SEDANG"
+  },
+  {
+    "id": "TC03",
+    "input": [
+      "F01",
+      "F05"
+    ],
+    "expected": "TINGGI"
+  },
+  {
+    "id": "TC04",
+    "input": [
+      "F02"
+    ],
+    "expected": "SEDANG"
+  },
+  {
+    "id": "TC05",
+    "input": [
+      "F02",
+      "F03",
+      "F05"
+    ],
+    "expected": "TINGGI"
+  },
+  {
+    "id": "TC06",
+    "input": [
+      "F07",
+      "F05"
+    ],
+    "expected": "TINGGI"
+  },
+  {
+    "id": "TC07",
+    "input": [
+      "F08"
+    ],
+    "expected": "TINGGI"
+  },
+  {
+    "id": "TC08",
+    "input": [
+      "F09"
+    ],
+    "expected": "TINGGI"
+  },
+  {
+    "id": "TC09",
+    "input": [
+      "F11"
+    ],
+    "expected": "SEDANG"
+  },
+  {
+    "id": "TC10",
+    "input": [
+      "F12",
+      "F13"
+    ],
+    "expected": "SEDANG"
+  }
+]
